@@ -41,7 +41,7 @@ import com.iemr.common.utils.IEMRApplBeans;
 
 @SpringBootApplication
 @EnableScheduling
-@EnableAsync(proxyTargetClass = true)
+@EnableAsync
 public class CommonApplication extends SpringBootServletInitializer {
 
 	@Bean
