@@ -125,12 +125,6 @@ public interface IEMRAdminUserService
 
 	List<User> findUserIdByUserName(String userName) throws IEMRException;
 
-	boolean lockUserAccount(Long userId) throws IEMRException;
 
-	boolean unlockUserAccount(Long userId) throws IEMRException;
-
-	String getUserLockStatusJson(Long userId) throws IEMRException;
-
-	boolean hasAdminPrivileges(Long userId) throws IEMRException;
-
+	
 }
