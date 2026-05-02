@@ -49,7 +49,6 @@ public class WelcomeBenificarySmsServiceImpl implements WelcomeBenificarySmsServ
 
     private String smsTemplate =null;
 
-    @Override
     @Async
     public String sendWelcomeSMStoBenificiary(String contactNo, String beneficiaryName, String beneficiaryId) {
 
@@ -79,9 +78,9 @@ public class WelcomeBenificarySmsServiceImpl implements WelcomeBenificarySmsServ
                 headers.add("Authorization",
                         "Basic " + Base64.getEncoder().encodeToString(auth.getBytes()));
 
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            logger.info("payload: " + payload);
-            HttpEntity<Map<String, Object>> request = new HttpEntity<>(payload, headers);
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                logger.info("payload: " + payload);
+                HttpEntity<Map<String, Object>> request = new HttpEntity<>(payload, headers);
 
                 // Call API
                 ResponseEntity<String> response = restTemplate.postForEntity(sendSMSAPI, request, String.class);
@@ -98,6 +97,7 @@ public class WelcomeBenificarySmsServiceImpl implements WelcomeBenificarySmsServ
         } catch (Exception e) {
             return "Error sending SMS: " + e.getMessage().toString();
         }
-       return null;
+        return null;
+
     }
 }
